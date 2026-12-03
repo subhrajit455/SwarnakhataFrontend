@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Palette: Ledger & Tijori (Bright-Shop-Light Default) */
+  --bg-paper: #F3F5F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #EAEFEA;
+  --bg-teal: #0F3B3A;
+  --bg-teal-hover: #164E4C;
+  --bg-teal-soft: #E4ECEB;
+
+  /* Semantic & Accent Tokens */
+  --accent-brass: #B8862B;
+  --accent-brass-hover: #9E7222;
+  --accent-brass-soft: #F7F0E0;
+  --text-brass-on-paper: #8C6419;
+
+  --semantic-green: #1F7A4D;
+  --semantic-green-soft: #E5F3EB;
+  --semantic-red: #A3262A;
+  --semantic-red-soft: #FBEAEA;
+
+  /* Text & Borders */
+  --text-primary: #1D2A2A;
+  --text-secondary: #4B5D5C;
+  --text-muted: #6C7D7C;
+  --text-on-teal: #F4F7F6;
+  --border-subtle: #D5DDD8;
+  --border-strong: #B8C4BD;
+
+  /* Radii Tokens (Distinct by Role) */
+  --radius-input: 6px;
+  --radius-btn: 8px;
+  --radius-card: 12px;
+  --radius-chip: 9999px;
+  --radius-sheet: 16px;
+
+  /* Typography */
+  --font-ui: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  --font-num: 'Source Serif 4', Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #0B1414;
+  --bg-surface: #122020;
+  --bg-surface-subtle: #192B2A;
+  --bg-teal: #092423;
+  --bg-teal-hover: #113836;
+  --bg-teal-soft: #173332;
+
+  --accent-brass: #D4A13E;
+  --accent-brass-hover: #E0B252;
+  --accent-brass-soft: #2B2414;
+  --text-brass-on-paper: #E4B858;
+
+  --semantic-green: #38B276;
+  --semantic-green-soft: #112D20;
+  --semantic-red: #E05A5E;
+  --semantic-red-soft: #311517;
+
+  --text-primary: #EDF2F1;
+  --text-secondary: #B0C0BE;
+  --text-muted: #7F9492;
+  --text-on-teal: #F4F7F6;
+  --border-subtle: #243837;
+  --border-strong: #375250;
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-paper);
+    color: var(--text-primary);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-brass);
+    outline-offset: 2px;
+  }
+}
+
+.font-ledger {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.bn-leading {
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
