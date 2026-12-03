@@ -6,12 +6,20 @@ import {
   removeOfflineAction,
 } from './offlineStore';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 export function getToken() {
   return localStorage.getItem('sk_token') || '';
 }
 
+export function resolveApiUrl(path) {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
 export async function apiFetch(path, options = {}, cacheKey = null) {
   const token = getToken();
+  const url = resolveApiUrl(path);
   const headers = {
     'Content-Type': 'application/json',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -19,7 +27,7 @@ export async function apiFetch(path, options = {}, cacheKey = null) {
   };
 
   try {
-    const res = await fetch(path, { ...options, headers });
+    const res = await fetch(url, { ...options, headers });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       throw new Error(data.error || `Request failed (${res.status})`);
